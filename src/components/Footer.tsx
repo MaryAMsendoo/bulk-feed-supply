@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Wheat, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { FaFacebook, FaLinkedin, FaInstagram, FaXTwitter } from "react-icons/fa6";
 import Image from "next/image";
 
@@ -32,24 +33,36 @@ const SOCIALS = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  
+  // Check if current route is /quote
+  const isQuotePage = pathname === "/quote";
+  
+  // Filter out "Request a Quote" from Solutions on the quote page
+  const filteredSolutions = isQuotePage 
+    ? SOLUTIONS.filter(link => link.href !== "/quote")
+    : SOLUTIONS;
+
   return (
     <footer className="bg-sand-950 text-sand-600">
 
-      {/* CTA Strip */}
-      <div className="bg-primary-dark border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-white font-semibold text-lg m-0">Ready to place an order?</p>
-            <p className="text-primary-light text-sm mt-1 mb-0">Get an ex-factory quote within 24 hours.</p>
+      {/* CTA Strip - Hidden on /quote page */}
+      {!isQuotePage && (
+        <div className="bg-primary-dark border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-white font-semibold text-lg m-0">Ready to place an order?</p>
+              <p className="text-primary-light text-sm mt-1 mb-0">Get an ex-factory quote within 24 hours.</p>
+            </div>
+            <Link
+              href="/quote"
+              className="px-6 py-3 bg-accent hover:bg-accent-dark text-sand-950 font-bold text-sm rounded-xl transition-all no-underline whitespace-nowrap"
+            >
+              Request a Quote →
+            </Link>
           </div>
-          <Link
-            href="/quote"
-            className="px-6 py-3 bg-accent hover:bg-accent-dark text-sand-950 font-bold text-sm rounded-xl transition-all no-underline whitespace-nowrap"
-          >
-            Request a Quote →
-          </Link>
         </div>
-      </div>
+      )}
 
       {/* Main Grid */}
       <div className="max-w-7xl mx-auto px-6 py-16">
@@ -61,7 +74,6 @@ export default function Footer() {
               <div className="w-full h-auto rounded-xl flex justify-start pb-4 shrink-0">
                 <Image src="/logo.png" alt="Bulk Feed Supply Logo" width={100} height={36} />
               </div>
-
             </Link>
             <p className="text-sm text-sand-600 leading-relaxed max-w-xs mb-6">
               Industrial feed manufacturing and private label solutions for commercial farms, distributors, and feed entrepreneurs across Nigeria.
@@ -98,7 +110,7 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-[0.7rem] font-semibold tracking-widest uppercase mb-4 mt-0">Solutions</h4>
             <ul className="list-none p-0 m-0 flex flex-col gap-2.5 mb-6">
-              {SOLUTIONS.map((link) => (
+              {filteredSolutions.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-sm text-sand-600 hover:text-primary-light transition-colors no-underline">
                     {link.label}
@@ -152,7 +164,6 @@ export default function Footer() {
           <p className="m-0 italic">Quality Feed. Healthy Stock. Better Returns.</p>
         </div>
       </div>
-
     </footer>
   );
 }
