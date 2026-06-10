@@ -10,11 +10,11 @@ import {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
-const slideLeft = { hidden: { opacity: 0, x: -50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } } };
-const slideRight = { hidden: { opacity: 0, x: 50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } } };
+const slideLeft = { hidden: { opacity: 0, x: -50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7 } } };
+const slideRight = { hidden: { opacity: 0, x: 50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7 } } };
 
 const SPECS = [
   { label: "Pellet Size", value: "2mm" },
@@ -45,10 +45,10 @@ export default function PoultryPage() {
     <div className="bg-sand-50 overflow-x-hidden">
 
       {/* ── HERO ── */}
-      <section className="relative h-[65vh] min-h-[500px] flex items-center">
+      <section className="relative h-[65vh] min-h-125 flex items-center">
         <div className="absolute inset-0">
           <Image src="/img4.png" alt="Poultry Feed" fill className="object-cover object-center" priority />
-          <div className="absolute inset-0 bg-gradient-to-r from-sand-950/90 via-sand-950/65 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-sand-950/90 via-sand-950/65 to-transparent" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <motion.div initial="hidden" animate="show" variants={stagger}>
@@ -61,10 +61,6 @@ export default function PoultryPage() {
               <span className="text-accent">Poultry Grower Mash</span>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-primary/80 backdrop-blur-sm text-white text-xs font-semibold px-4 py-2 rounded-full mb-5">
-              <Bird className="w-3.5 h-3.5" />
-              2mm Pellet · Poultry Feed
-            </motion.div>
             <motion.h1 variants={fadeUp} className="text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
               Poultry<br />
               <span className="text-accent">Grower Mash</span>
@@ -113,7 +109,7 @@ export default function PoultryPage() {
           </motion.div>
 
           {/* Images */}
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={slideRight} className="relative h-[500px]">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={slideRight} className="relative h-125">
             <div className="absolute top-0 right-0 w-72 h-80 rounded-3xl overflow-hidden shadow-card">
               <Image src="/img9.png" alt="Poultry farm" fill className="object-cover" />
             </div>

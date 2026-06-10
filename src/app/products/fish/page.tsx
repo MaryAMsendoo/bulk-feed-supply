@@ -10,11 +10,11 @@ import {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
-const slideLeft = { hidden: { opacity: 0, x: -50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } } };
-const slideRight = { hidden: { opacity: 0, x: 50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } } };
+const slideLeft = { hidden: { opacity: 0, x: -50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7 } } };
+const slideRight = { hidden: { opacity: 0, x: 50 }, show: { opacity: 1, x: 0, transition: { duration: 0.7 } } };
 
 const SPECS = [
   { label: "Pellet Size", value: "3mm" },
@@ -45,10 +45,10 @@ export default function FishPage() {
     <div className="bg-sand-50 overflow-x-hidden">
 
       {/* ── HERO ── */}
-      <section className="relative h-[65vh] min-h-[500px] flex items-center">
+      <section className="relative h-[65vh] min-h-125 flex items-center">
         <div className="absolute inset-0">
           <Image src="/img7.png" alt="Fish Feed" fill className="object-cover object-center" priority />
-          <div className="absolute inset-0 bg-gradient-to-r from-sand-950/90 via-sand-950/65 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-sand-950/90 via-sand-950/65 to-transparent" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <motion.div initial="hidden" animate="show" variants={stagger}>
@@ -61,10 +61,6 @@ export default function FishPage() {
               <span className="text-accent">Floating Fish Feed</span>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-primary/80 backdrop-blur-sm text-white text-xs font-semibold px-4 py-2 rounded-full mb-5">
-              <Fish className="w-3.5 h-3.5" />
-              3mm Floating · Fish Feed
-            </motion.div>
             <motion.h1 variants={fadeUp} className="text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
               Floating<br />
               <span className="text-accent">Fish Feed</span>
@@ -113,9 +109,9 @@ export default function FishPage() {
           </motion.div>
 
           {/* Images */}
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={slideRight} className="relative h-[500px]">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={slideRight} className="relative h-125">
             <div className="absolute top-0 right-0 w-72 h-80 rounded-3xl overflow-hidden shadow-card">
-              <Image src="/img8.png" alt="Fish feed close up" fill className="object-cover" />
+              <Image src="/fishfarm.png" alt="Fish feed close up" fill className="object-cover" />
             </div>
             <div className="absolute bottom-0 left-0 w-56 h-60 rounded-3xl overflow-hidden shadow-card">
               <Image src="/img7.png" alt="Feed pellets" fill className="object-cover" />
@@ -171,7 +167,7 @@ export default function FishPage() {
       {/* ── IMAGE STRIP ── */}
       <section className="max-w-7xl mx-auto px-6 py-16">
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid grid-cols-3 gap-4">
-          {["/img7.png", "/img8.png", "/img2.png"].map((src, i) => (
+          {["/fishfarm1.png", "/img7.png", "/catfish.png"].map((src, i) => (
             <motion.div key={i} variants={fadeUp} className="relative h-52 rounded-2xl overflow-hidden shadow-soft group">
               <Image src={src} alt="Fish feed" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
             </motion.div>
