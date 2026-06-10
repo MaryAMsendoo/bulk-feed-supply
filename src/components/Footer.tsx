@@ -16,7 +16,6 @@ const QUICK_LINKS = [
 const SOLUTIONS = [
   { label: "Private Label", href: "/private-label" },
   { label: "Become a Distributor", href: "/distributor" },
-  { label: "Bulk Purchase", href: "/bulk-purchase" },
   { label: "Request a Quote", href: "/quote" },
 ];
 
