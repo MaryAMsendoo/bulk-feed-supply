@@ -80,8 +80,8 @@ export default function Navbar() {
 
         {/* CTA Buttons */}
         <div className="hidden lg:flex items-center gap-3">
-          <Link href="/contact" className="text-sm font-medium text-sand-600 hover:text-primary transition-colors px-3 py-2 no-underline">
-            Talk to Sales
+          <Link href="/login" className="text-sm font-medium text-sand-600 hover:text-primary transition-colors px-3 py-2 no-underline">
+            Login
           </Link>
           <Link href="/quote" className="px-5 py-2.5 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-xl shadow-card transition-all no-underline">
             Request Quote
