@@ -80,11 +80,11 @@ export default function Navbar() {
 
         {/* CTA Buttons */}
         <div className="hidden lg:flex items-center gap-3">
-          <Link href="/login" className="text-sm font-medium text-sand-600 hover:text-primary transition-colors px-3 py-2 no-underline">
-            Login
-          </Link>
-          <Link href="/quote" className="px-5 py-2.5 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-xl shadow-card transition-all no-underline">
+          <Link href="/quote" className="text-sm font-medium text-sand-600 hover:text-primary transition-colors px-3 py-2 no-underline">
             Request Quote
+          </Link>
+          <Link href="/dashboard" className="px-5 py-2.5 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-xl shadow-card transition-all no-underline">
+            Dashboard
           </Link>
         </div>
 
@@ -135,11 +135,11 @@ export default function Navbar() {
             ))}
             <div className="pt-4">
               <Link
-                href="/quote"
+                href="/dashboard"
                 onClick={() => setMobileOpen(false)}
                 className="block w-full text-center py-3 bg-primary text-white font-semibold text-sm rounded-xl no-underline"
               >
-                Request Quote
+                Dashboard
               </Link>
             </div>
           </div>

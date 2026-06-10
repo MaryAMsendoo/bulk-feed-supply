@@ -36,17 +36,19 @@ export default function Footer() {
   
   // Check if current route is /quote
   const isQuotePage = pathname === "/quote";
-  
-  // Filter out "Request a Quote" from Solutions on the quote page
-  const filteredSolutions = isQuotePage 
+  // Detect dashboard routes (e.g. /dashboard, /dashboard/*)
+  const isDashboard = pathname?.startsWith("/dashboard");
+
+  // Filter out "Request a Quote" from Solutions on the quote page and on dashboard pages
+  const filteredSolutions = (isQuotePage || isDashboard)
     ? SOLUTIONS.filter(link => link.href !== "/quote")
     : SOLUTIONS;
 
   return (
     <footer className="bg-sand-950 text-sand-600">
 
-      {/* CTA Strip - Hidden on /quote page */}
-      {!isQuotePage && (
+      {/* CTA Strip - Hidden on /quote page and on dashboard pages */}
+      {!isQuotePage && !isDashboard && (
         <div className="bg-primary-dark border-b border-white/10">
           <div className="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
             <div>
