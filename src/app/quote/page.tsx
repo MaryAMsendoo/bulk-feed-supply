@@ -1,12 +1,14 @@
+// app/quote/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Clock, ShieldCheck,
   Phone, Mail, MapPin, ChevronRight, Send,
+  Upload, X, FileImage
 } from "lucide-react";
 
 const fadeUp = {
@@ -36,6 +38,11 @@ const VOLUMES = [
   { value: "50+", label: "50+ Tons" },
 ];
 
+const INQUIRY_TYPES = [
+  { value: "bulk", label: "Bulk Purchase (Regular Order)" },
+  { value: "private-label", label: "Private Label – Launch My Own Brand" },
+];
+
 const WHY = [
   { icon: Clock, text: "Quote response within 24 hours" },
   { icon: ShieldCheck, text: "120% deposit refund guarantee" },
@@ -48,34 +55,87 @@ type FormData = {
   company: string;
   phone: string;
   email: string;
+  inquiryType: string;
   feedType: string;
   volume: string;
   packaging: string;
   collectionDate: string;
   message: string;
+  logoFile: File | null;
 };
 
 export default function QuotePage() {
   const [form, setForm] = useState<FormData>({
     name: "", company: "", phone: "", email: "",
+    inquiryType: "bulk",
     feedType: "", volume: "", packaging: "",
     collectionDate: "", message: "",
+    logoFile: null,
   });
+  const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const handleInquiryTypeChange = (value: string) => {
+    setForm((prev) => ({ ...prev, inquiryType: value }));
+    // Clear logo if switching away from private label
+    if (value !== "private-label") {
+      setForm((prev) => ({ ...prev, logoFile: null }));
+      setLogoPreview(null);
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      // Validate file type
+      if (!file.type.includes("image")) {
+        alert("Please upload an image file (PNG, JPG, or SVG)");
+        return;
+      }
+      // Validate size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        alert("File size must be less than 5MB");
+        return;
+      }
+      setForm((prev) => ({ ...prev, logoFile: file }));
+      const preview = URL.createObjectURL(file);
+      setLogoPreview(preview);
+    }
+  };
+
+  const removeLogo = () => {
+    setForm((prev) => ({ ...prev, logoFile: null }));
+    setLogoPreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate API call — replace with real endpoint later
+    
+    // In a real implementation, you would upload the file to a server here
+    // For now, we'll simulate the API call
     await new Promise((res) => setTimeout(res, 1500));
+    
+    // Log the form data including logo file
+    console.log("Form submitted:", {
+      ...form,
+      logoFileName: form.logoFile?.name,
+    });
+    
     setLoading(false);
     setSubmitted(true);
   };
+
+  const isPrivateLabel = form.inquiryType === "private-label";
 
   return (
     <div className="bg-sand-50 overflow-x-hidden">
@@ -88,7 +148,6 @@ export default function QuotePage() {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <motion.div initial="hidden" animate="show" variants={stagger}>
-            {/* Breadcrumb */}
             <motion.div variants={fadeUp} className="flex items-center gap-2 text-white/60 text-sm mb-6">
               <Link href="/" className="hover:text-white transition-colors no-underline text-white/60">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -116,7 +175,6 @@ export default function QuotePage() {
             className="lg:col-span-2"
           >
             {submitted ? (
-              /* Success state */
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -131,6 +189,10 @@ export default function QuotePage() {
                 </p>
                 <div className="bg-sand-50 rounded-2xl p-6 text-left max-w-sm mx-auto mb-8 space-y-3">
                   <div className="flex justify-between text-sm">
+                    <span className="text-sand-600">Inquiry Type</span>
+                    <span className="font-medium text-sand-950 capitalize">{form.inquiryType === "private-label" ? "Private Label" : "Bulk Purchase"}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
                     <span className="text-sand-600">Feed Type</span>
                     <span className="font-medium text-sand-950 capitalize">{form.feedType}</span>
                   </div>
@@ -142,10 +204,24 @@ export default function QuotePage() {
                     <span className="text-sand-600">Packaging</span>
                     <span className="font-medium text-sand-950 capitalize">{form.packaging}</span>
                   </div>
+                  {isPrivateLabel && form.logoFile && (
+                    <div className="flex justify-between text-sm">
+                      <span className="text-sand-600">Logo Uploaded</span>
+                      <span className="font-medium text-sand-950">{form.logoFile.name}</span>
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-3 justify-center">
                   <button
-                    onClick={() => { setSubmitted(false); setForm({ name: "", company: "", phone: "", email: "", feedType: "", volume: "", packaging: "", collectionDate: "", message: "" }); }}
+                    onClick={() => { 
+                      setSubmitted(false); 
+                      setForm({ 
+                        name: "", company: "", phone: "", email: "",
+                        inquiryType: "bulk", feedType: "", volume: "", packaging: "",
+                        collectionDate: "", message: "", logoFile: null,
+                      });
+                      setLogoPreview(null);
+                    }}
                     className="px-6 py-3 border border-sand-300 hover:border-primary text-sand-800 hover:text-primary font-semibold rounded-xl transition-all cursor-pointer bg-white"
                   >
                     Submit Another
@@ -156,7 +232,6 @@ export default function QuotePage() {
                 </div>
               </motion.div>
             ) : (
-              /* Form */
               <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-sand-100 shadow-card p-8 lg:p-10">
                 <h2 className="text-2xl font-bold text-sand-950 mb-2">Your Details</h2>
                 <p className="text-sand-600 text-sm mb-8">All fields marked * are required.</p>
@@ -199,8 +274,37 @@ export default function QuotePage() {
 
                 <div className="border-t border-sand-100 my-8" />
 
-                {/* Order details */}
-                <h3 className="text-lg font-bold text-sand-950 mb-6">Order Requirements</h3>
+                {/* Inquiry Type */}
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold text-sand-950 mb-3">Inquiry Type *</label>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {INQUIRY_TYPES.map((type) => (
+                      <label
+                        key={type.value}
+                        className={`flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                          form.inquiryType === type.value
+                            ? "border-primary bg-primary-50"
+                            : "border-sand-200 hover:border-sand-300 bg-white"
+                        }`}
+                      >
+                        <input
+                          type="radio" name="inquiryType" value={type.value}
+                          checked={form.inquiryType === type.value}
+                          onChange={() => handleInquiryTypeChange(type.value)}
+                          className="hidden"
+                        />
+                        <div className={`w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
+                          form.inquiryType === type.value ? "border-primary" : "border-sand-300"
+                        }`}>
+                          {form.inquiryType === type.value && <div className="w-2 h-2 rounded-full bg-primary" />}
+                        </div>
+                        <span className={`text-sm font-medium ${form.inquiryType === type.value ? "text-primary" : "text-sand-700"}`}>
+                          {type.label}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
 
                 {/* Feed type */}
                 <div className="mb-6">
@@ -277,6 +381,50 @@ export default function QuotePage() {
                   </div>
                 </div>
 
+                {/* Logo Upload - Conditional for Private Label */}
+                {isPrivateLabel && (
+                  <div className="mb-6">
+                    <label className="block text-sm font-semibold text-sand-950 mb-3">
+                      Brand Logo <span className="text-primary text-xs font-normal">(Optional – for private label packaging)</span>
+                    </label>
+                    <div className="flex flex-col gap-3">
+                      {!logoPreview ? (
+                        <label className="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-sand-300 rounded-xl cursor-pointer hover:border-primary transition-colors bg-sand-50">
+                          <div className="flex flex-col items-center gap-2">
+                            <Upload className="w-8 h-8 text-sand-400" />
+                            <p className="text-sm text-sand-600">Click to upload your logo</p>
+                            <p className="text-xs text-sand-400">PNG, JPG, or SVG (max 5MB)</p>
+                          </div>
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*"
+                            onChange={handleFileChange}
+                            className="hidden"
+                          />
+                        </label>
+                      ) : (
+                        <div className="flex items-center gap-4 p-4 bg-sand-50 rounded-xl border border-sand-200">
+                          <div className="w-20 h-20 bg-white rounded-lg border border-sand-200 flex items-center justify-center overflow-hidden">
+                            <img src={logoPreview} alt="Logo preview" className="max-w-full max-h-full object-contain" />
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-sm font-medium text-sand-950">{form.logoFile?.name}</p>
+                            <p className="text-xs text-sand-500">Logo uploaded for your private label packaging</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={removeLogo}
+                            className="p-2 text-sand-400 hover:text-red-500 transition-colors"
+                          >
+                            <X className="w-5 h-5" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 {/* Collection date */}
                 <div className="mb-6">
                   <label className="block text-sm font-semibold text-sand-950 mb-2">Preferred Collection Date</label>
@@ -291,7 +439,7 @@ export default function QuotePage() {
                   <label className="block text-sm font-semibold text-sand-950 mb-2">Additional Notes</label>
                   <textarea
                     name="message" value={form.message} onChange={handleChange} rows={4}
-                    placeholder="Any specific requirements, delivery notes, or questions..."
+                    placeholder={isPrivateLabel ? "Tell us about your brand, target market, or any specific requirements..." : "Any specific requirements, delivery notes, or questions..."}
                     className="w-full px-4 py-3 rounded-xl border border-sand-300 text-sand-950 text-sm placeholder-sand-300 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-50 transition-all bg-white resize-none"
                   />
                 </div>
@@ -320,7 +468,7 @@ export default function QuotePage() {
           {/* ── SIDEBAR ── */}
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={slideRight} className="space-y-6">
 
-            {/* Why request */}
+            {/* What happens next */}
             <div className="bg-white rounded-2xl border border-sand-100 shadow-soft p-6">
               <h3 className="font-bold text-sand-950 mb-4">What Happens Next</h3>
               <div className="space-y-4">
@@ -335,11 +483,25 @@ export default function QuotePage() {
               </div>
             </div>
 
+            {/* Private Label Note - shows when Private Label is selected */}
+            {isPrivateLabel && (
+              <div className="bg-accent/10 rounded-2xl p-6 border-l-4 border-accent">
+                <p className="text-accent-dark text-xs font-semibold tracking-widest uppercase mb-2">Private Label</p>
+                <p className="text-sand-800 text-sm font-medium mb-2">You're launching your own brand!</p>
+                <p className="text-sand-600 text-xs leading-relaxed">
+                  We'll reach out to discuss your brand vision, packaging design, and production timeline. Logo upload helps us prepare your custom quote.
+                </p>
+              </div>
+            )}
+
             {/* MOQ notice */}
             <div className="bg-primary-dark rounded-2xl p-6">
               <p className="text-primary-light text-xs font-semibold tracking-widest uppercase mb-2">Minimum Order</p>
               <p className="text-white font-bold text-3xl mb-1">5 Tons</p>
               <p className="text-white/60 text-sm">Per order. Available in 50kg bags or 1-ton jumbo bags.</p>
+              {isPrivateLabel && (
+                <p className="text-primary-light text-xs mt-3">Same minimum applies for private label runs</p>
+              )}
             </div>
 
             {/* Contact alt */}

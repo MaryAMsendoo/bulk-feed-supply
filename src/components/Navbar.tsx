@@ -18,9 +18,8 @@ const PRODUCTS = [
 ];
 
 const SOLUTIONS = [
-  { label: "Private Label", href: "/private-label", desc: "Launch your own feed brand" },
-  { label: "Become a Distributor", href: "/distributor", desc: "Build a local feed business" },
-  { label: "Bulk Purchase", href: "/bulk-purchase", desc: "Direct factory pricing" },
+  { label: "Private Label", href: "/solutions/private-label", desc: "Launch your own feed brand" },
+  { label: "Become a Distributor", href: "/solutions/distributor", desc: "Build a local feed business" },
 ];
 
 export default function Navbar() {
