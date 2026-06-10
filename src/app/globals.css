@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50:    #E8F5EE;
+  --color-primary-100:   #B7DFCC;
+  --color-primary-light: #74C69D;
+  --color-primary:       #2D6A4F;
+  --color-primary-dark:  #1B4332;
+
+  --color-accent-50:     #FFF8E7;
+  --color-accent-light:  #FFE69A;
+  --color-accent:        #FFC107;
+  --color-accent-dark:   #E09000;
+
+  --color-sand-50:       #F9F6F1;
+  --color-sand-100:      #EDE6DC;
+  --color-sand-300:      #C8B9A4;
+  --color-sand-600:      #8C7B6A;
+  --color-sand-800:      #4A3D30;
+  --color-sand-950:      #1E1710;
+
+  --font-sans:    'Inter', sans-serif;
+  --font-heading: 'Inter', sans-serif;
+
+  --font-size-display-1: clamp(2.5rem, 6vw, 5rem);
+  --font-size-display-2: clamp(2rem, 4vw, 3.5rem);
+  --font-size-heading-1: clamp(1.75rem, 3vw, 2.5rem);
+  --font-size-heading-2: clamp(1.25rem, 2vw, 1.75rem);
+
+  --shadow-soft:  0 2px 16px 0 rgba(45,106,79,0.08);
+  --shadow-card:  0 4px 24px 0 rgba(45,106,79,0.10);
+  --shadow-green: 0 8px 32px 0 rgba(45,106,79,0.20);
+
+  --animate-fade-up:  fadeUp 0.6s ease forwards;
+  --animate-fade-in:  fadeIn 0.5s ease forwards;
+  --animate-slide-in: slideIn 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+body {
+  background-color: var(--color-sand-50);
+  color: var(--color-sand-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
