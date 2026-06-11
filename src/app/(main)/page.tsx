@@ -96,7 +96,7 @@ export default function HomePage() {
       <section className="relative min-h-screen flex items-center">
         <div className="absolute inset-0">
           <Image
-            src="/bgImage.jfif"
+            src="/bgImage.png"
             alt="Bulk Feed Supply"
             fill
             className="object-cover object-center"
