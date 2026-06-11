@@ -53,7 +53,7 @@ export default function PoultryPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <motion.div initial="hidden" animate="show" variants={stagger}>
             {/* Breadcrumb */}
-            <motion.div variants={fadeUp} className="flex items-center gap-2 text-white/60 text-sm mb-6">
+            <motion.div variants={fadeUp} className="flex items-center gap-2 text-white/60 text-sm pt-2 mb-6">
               <Link href="/" className="hover:text-white transition-colors no-underline text-white/60">Home</Link>
               <ChevronRight className="w-3.5 h-3.5" />
               <Link href="/#products" className="hover:text-white transition-colors no-underline text-white/60">Products</Link>

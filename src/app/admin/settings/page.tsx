@@ -117,11 +117,15 @@ export default function AdminSettingsPage() {
     { id: "general" as TabType, label: "General Settings", icon: Settings },
   ];
 
+  // Group pricing rules by product for better mobile display
+  const poultryRules = pricingRules.filter(r => r.product === "Poultry Grower Mash");
+  const fishRules = pricingRules.filter(r => r.product === "Floating Fish Feed");
+
   return (
     <motion.div initial="hidden" animate="show" variants={stagger}>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-sand-950 mb-2">Settings</h1>
-        <p className="text-sand-600">Manage admin users, pricing rules, and system preferences.</p>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-xl md:text-2xl font-bold text-sand-950 mb-2">Settings</h1>
+        <p className="text-sand-600 text-sm md:text-base">Manage admin users, pricing rules, and system preferences.</p>
       </div>
 
       {/* Success Message */}
@@ -132,20 +136,20 @@ export default function AdminSettingsPage() {
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-sand-100 mb-8">
+      {/* Tabs - Responsive */}
+      <div className="flex flex-wrap gap-1 sm:gap-2 border-b border-sand-100 mb-6 md:mb-8 overflow-x-auto pb-1">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-t-xl transition-all cursor-pointer ${
+            className={`flex items-center gap-1 sm:gap-2 px-3 sm:px-5 py-2 sm:py-3 text-xs sm:text-sm font-medium rounded-t-xl transition-all cursor-pointer whitespace-nowrap ${
               activeTab === tab.id
                 ? "bg-primary text-white"
                 : "text-sand-600 hover:text-primary hover:bg-sand-100"
             }`}
           >
-            <tab.icon className="w-4 h-4" />
-            {tab.label}
+            <tab.icon className="w-3 h-3 sm:w-4 sm:h-4" />
+            <span className="hidden xs:inline">{tab.label}</span>
           </button>
         ))}
       </div>
@@ -153,7 +157,7 @@ export default function AdminSettingsPage() {
       {/* ===== ADMIN USERS TAB ===== */}
       {activeTab === "admins" && (
         <motion.div variants={stagger} className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <h2 className="text-lg font-semibold text-sand-950">Admin Users</h2>
             <button
               onClick={() => setShowAddAdmin(true)}
@@ -165,9 +169,9 @@ export default function AdminSettingsPage() {
 
           {/* Add Admin Form */}
           {showAddAdmin && (
-            <div className="bg-sand-50 rounded-2xl p-5 border border-sand-200">
+            <div className="bg-sand-50 rounded-2xl p-4 md:p-5 border border-sand-200">
               <h3 className="font-semibold text-sand-950 mb-4">Add New Admin User</h3>
-              <div className="grid md:grid-cols-3 gap-4 mb-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <input
                   type="text"
                   placeholder="Full Name"
@@ -204,42 +208,71 @@ export default function AdminSettingsPage() {
             </div>
           )}
 
-          {/* Admins List */}
-          <div className="bg-white rounded-2xl border border-sand-100 shadow-soft overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-sand-50">
-                <tr>
-                  <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Name</th>
-                  <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Email</th>
-                  <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Role</th>
-                  <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Last Active</th>
-                  <th className="px-5 py-3 text-right text-sm font-semibold text-sand-950">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-sand-100">
-                {admins.map((admin) => (
-                  <tr key={admin.id} className="hover:bg-sand-50">
-                    <td className="px-5 py-3 text-sm font-medium text-sand-800">{admin.name}</td>
-                    <td className="px-5 py-3 text-sm text-sand-600">{admin.email}</td>
-                    <td className="px-5 py-3 text-sm">
-                      <span className={`px-2 py-1 rounded-lg text-xs font-medium ${
-                        admin.role === "Super Admin" ? "bg-purple-50 text-purple-700" : "bg-blue-50 text-blue-700"
-                      }`}>
-                        {admin.role}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3 text-sm text-sand-500">{admin.lastActive}</td>
-                    <td className="px-5 py-3 text-right">
-                      {admin.email !== "admin@bulkfeedsupply.com" && (
-                        <button onClick={() => handleDeleteAdmin(admin.id)} className="text-red-500 hover:text-red-700 transition-colors">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
-                    </td>
+          {/* Admins List - Table hidden on mobile, card view visible */}
+          <div className="hidden md:block bg-white rounded-2xl border border-sand-100 shadow-soft overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px]">
+                <thead className="bg-sand-50">
+                  <tr>
+                    <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Name</th>
+                    <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Email</th>
+                    <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Role</th>
+                    <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Last Active</th>
+                    <th className="px-5 py-3 text-right text-sm font-semibold text-sand-950">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-sand-100">
+                  {admins.map((admin) => (
+                    <tr key={admin.id} className="hover:bg-sand-50">
+                      <td className="px-5 py-3 text-sm font-medium text-sand-800">{admin.name}</td>
+                      <td className="px-5 py-3 text-sm text-sand-600">{admin.email}</td>
+                      <td className="px-5 py-3 text-sm">
+                        <span className={`px-2 py-1 rounded-lg text-xs font-medium ${
+                          admin.role === "Super Admin" ? "bg-purple-50 text-purple-700" : "bg-blue-50 text-blue-700"
+                        }`}>
+                          {admin.role}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3 text-sm text-sand-500">{admin.lastActive}</td>
+                      <td className="px-5 py-3 text-right">
+                        {admin.email !== "admin@bulkfeedsupply.com" && (
+                          <button onClick={() => handleDeleteAdmin(admin.id)} className="text-red-500 hover:text-red-700 transition-colors">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Mobile Card View for Admins */}
+          <div className="md:hidden space-y-4">
+            {admins.map((admin) => (
+              <div key={admin.id} className="bg-white rounded-2xl border border-sand-100 shadow-soft p-4">
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <h3 className="font-semibold text-sand-950">{admin.name}</h3>
+                    <p className="text-sm text-sand-500">{admin.email}</p>
+                  </div>
+                  {admin.email !== "admin@bulkfeedsupply.com" && (
+                    <button onClick={() => handleDeleteAdmin(admin.id)} className="text-red-500 hover:text-red-700">
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center justify-between pt-3 border-t border-sand-100">
+                  <span className={`px-2 py-1 rounded-lg text-xs font-medium ${
+                    admin.role === "Super Admin" ? "bg-purple-50 text-purple-700" : "bg-blue-50 text-blue-700"
+                  }`}>
+                    {admin.role}
+                  </span>
+                  <span className="text-xs text-sand-500">Last active: {admin.lastActive}</span>
+                </div>
+              </div>
+            ))}
           </div>
 
           <div className="p-4 bg-blue-50 rounded-2xl border border-blue-100">
@@ -251,10 +284,10 @@ export default function AdminSettingsPage() {
         </motion.div>
       )}
 
-      {/* ===== PRICING RULES TAB ===== */}
+      {/* ===== PRICING RULES TAB - FULLY RESPONSIVE ===== */}
       {activeTab === "pricing" && (
         <motion.div variants={stagger} className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold text-sand-950">Volume-Based Pricing</h2>
               <p className="text-sm text-sand-500 mt-1">Configure pricing tiers for each product</p>
@@ -269,9 +302,9 @@ export default function AdminSettingsPage() {
 
           {/* Add Price Rule Form */}
           {showAddPriceRule && (
-            <div className="bg-sand-50 rounded-2xl p-5 border border-sand-200">
+            <div className="bg-sand-50 rounded-2xl p-4 md:p-5 border border-sand-200">
               <h3 className="font-semibold text-sand-950 mb-4">Add New Price Rule</h3>
-              <div className="grid md:grid-cols-3 gap-4 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
                 <select
                   value={newPriceRule.product}
                   onChange={(e) => setNewPriceRule({ ...newPriceRule, product: e.target.value })}
@@ -307,38 +340,87 @@ export default function AdminSettingsPage() {
             </div>
           )}
 
-          {/* Pricing Table */}
-          <div className="bg-white rounded-2xl border border-sand-100 shadow-soft overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-sand-50">
-                <tr>
-                  <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Product</th>
-                  <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Volume Tier</th>
-                  <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Price</th>
-                  <th className="px-5 py-3 text-right text-sm font-semibold text-sand-950">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-sand-100">
-                {pricingRules.map((rule) => (
-                  <tr key={rule.id} className="hover:bg-sand-50">
-                    <td className="px-5 py-3 text-sm font-medium text-sand-800">{rule.product}</td>
-                    <td className="px-5 py-3 text-sm text-sand-600">{rule.volume}</td>
-                    <td className="px-5 py-3 text-sm">
-                      {editingPriceId === rule.id ? (
-                        <input
-                          type="text"
-                          value={editPriceValue}
-                          onChange={(e) => setEditPriceValue(e.target.value)}
-                          className="px-2 py-1 w-32 rounded-lg border border-sand-300 text-sm"
-                          placeholder={rule.price}
-                          autoFocus
-                        />
-                      ) : (
-                        <span className="font-semibold text-primary">{rule.price}</span>
-                      )}
-                    </td>
-                    <td className="px-5 py-3 text-right">
-                      <div className="flex items-center justify-end gap-2">
+          {/* Desktop Table View (hidden on mobile) */}
+          <div className="hidden lg:block bg-white rounded-2xl border border-sand-100 shadow-soft overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px]">
+                <thead className="bg-sand-50">
+                  <tr>
+                    <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Product</th>
+                    <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Volume Tier</th>
+                    <th className="px-5 py-3 text-left text-sm font-semibold text-sand-950">Price</th>
+                    <th className="px-5 py-3 text-right text-sm font-semibold text-sand-950">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-sand-100">
+                  {pricingRules.map((rule) => (
+                    <tr key={rule.id} className="hover:bg-sand-50">
+                      <td className="px-5 py-3 text-sm font-medium text-sand-800">{rule.product}</td>
+                      <td className="px-5 py-3 text-sm text-sand-600">{rule.volume}</td>
+                      <td className="px-5 py-3 text-sm">
+                        {editingPriceId === rule.id ? (
+                          <input
+                            type="text"
+                            value={editPriceValue}
+                            onChange={(e) => setEditPriceValue(e.target.value)}
+                            className="px-2 py-1 w-32 rounded-lg border border-sand-300 text-sm"
+                            placeholder={rule.price}
+                            autoFocus
+                          />
+                        ) : (
+                          <span className="font-semibold text-primary">{rule.price}</span>
+                        )}
+                      </td>
+                      <td className="px-5 py-3 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          {editingPriceId === rule.id ? (
+                            <>
+                              <button onClick={() => handleEditPrice(rule.id, editPriceValue)} className="text-green-600 hover:text-green-700">
+                                <Save className="w-4 h-4" />
+                              </button>
+                              <button onClick={() => setEditingPriceId(null)} className="text-sand-500 hover:text-sand-700">
+                                <X className="w-4 h-4" />
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button onClick={() => {
+                                setEditingPriceId(rule.id);
+                                setEditPriceValue(rule.price);
+                              }} className="text-sand-500 hover:text-primary transition-colors">
+                                <Edit2 className="w-4 h-4" />
+                              </button>
+                              <button onClick={() => handleDeletePriceRule(rule.id)} className="text-red-500 hover:text-red-700 transition-colors">
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Mobile Card View for Pricing Rules (shows on tablet and mobile) */}
+          <div className="lg:hidden space-y-6">
+            {/* Poultry Section */}
+            <div>
+              <h3 className="font-semibold text-sand-950 mb-3 flex items-center gap-2">
+                <PackageIcon className="w-4 h-4 text-primary" />
+                Poultry Grower Mash
+              </h3>
+              <div className="space-y-3">
+                {poultryRules.map((rule) => (
+                  <div key={rule.id} className="bg-white rounded-2xl border border-sand-100 shadow-soft p-4">
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <p className="font-medium text-sand-950">{rule.volume}</p>
+                        <p className="text-xs text-sand-500">{rule.perUnit}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
                         {editingPriceId === rule.id ? (
                           <>
                             <button onClick={() => handleEditPrice(rule.id, editPriceValue)} className="text-green-600 hover:text-green-700">
@@ -362,11 +444,83 @@ export default function AdminSettingsPage() {
                           </>
                         )}
                       </div>
-                    </td>
-                  </tr>
+                    </div>
+                    <div className="pt-3 border-t border-sand-100">
+                      {editingPriceId === rule.id ? (
+                        <input
+                          type="text"
+                          value={editPriceValue}
+                          onChange={(e) => setEditPriceValue(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg border border-sand-300 text-sm"
+                          placeholder={rule.price}
+                          autoFocus
+                        />
+                      ) : (
+                        <p className="text-lg font-bold text-primary">{rule.price}</p>
+                      )}
+                    </div>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+            </div>
+
+            {/* Fish Section */}
+            <div>
+              <h3 className="font-semibold text-sand-950 mb-3 flex items-center gap-2">
+                <PackageIcon className="w-4 h-4 text-primary" />
+                Floating Fish Feed
+              </h3>
+              <div className="space-y-3">
+                {fishRules.map((rule) => (
+                  <div key={rule.id} className="bg-white rounded-2xl border border-sand-100 shadow-soft p-4">
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <p className="font-medium text-sand-950">{rule.volume}</p>
+                        <p className="text-xs text-sand-500">{rule.perUnit}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {editingPriceId === rule.id ? (
+                          <>
+                            <button onClick={() => handleEditPrice(rule.id, editPriceValue)} className="text-green-600 hover:text-green-700">
+                              <Save className="w-4 h-4" />
+                            </button>
+                            <button onClick={() => setEditingPriceId(null)} className="text-sand-500 hover:text-sand-700">
+                              <X className="w-4 h-4" />
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button onClick={() => {
+                              setEditingPriceId(rule.id);
+                              setEditPriceValue(rule.price);
+                            }} className="text-sand-500 hover:text-primary transition-colors">
+                              <Edit2 className="w-4 h-4" />
+                            </button>
+                            <button onClick={() => handleDeletePriceRule(rule.id)} className="text-red-500 hover:text-red-700 transition-colors">
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                    <div className="pt-3 border-t border-sand-100">
+                      {editingPriceId === rule.id ? (
+                        <input
+                          type="text"
+                          value={editPriceValue}
+                          onChange={(e) => setEditPriceValue(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg border border-sand-300 text-sm"
+                          placeholder={rule.price}
+                          autoFocus
+                        />
+                      ) : (
+                        <p className="text-lg font-bold text-primary">{rule.price}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="p-4 bg-yellow-50 rounded-2xl border border-yellow-100">
@@ -378,16 +532,16 @@ export default function AdminSettingsPage() {
         </motion.div>
       )}
 
-      {/* ===== GENERAL SETTINGS TAB ===== */}
+      {/* ===== GENERAL SETTINGS TAB - RESPONSIVE ===== */}
       {activeTab === "general" && (
         <motion.div variants={stagger} className="space-y-6">
           {/* Company Info */}
-          <div className="bg-white rounded-2xl border border-sand-100 shadow-soft p-6">
-            <h2 className="text-lg font-semibold text-sand-950 mb-4 flex items-center gap-2">
+          <div className="bg-white rounded-2xl border border-sand-100 shadow-soft p-4 md:p-6">
+            <h2 className="text-base md:text-lg font-semibold text-sand-950 mb-4 flex items-center gap-2">
               <PackageIcon className="w-5 h-5 text-primary" />
               Company Information
             </h2>
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
               <div>
                 <label className="block text-sm font-medium text-sand-700 mb-1">Company Name</label>
                 <input type="text" defaultValue="Bulk Feed Supply Company Ltd." className="w-full px-4 py-2 rounded-xl border border-sand-300 focus:outline-none focus:border-primary" />
@@ -408,39 +562,39 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* Notification Settings */}
-          <div className="bg-white rounded-2xl border border-sand-100 shadow-soft p-6">
-            <h2 className="text-lg font-semibold text-sand-950 mb-4 flex items-center gap-2">
+          <div className="bg-white rounded-2xl border border-sand-100 shadow-soft p-4 md:p-6">
+            <h2 className="text-base md:text-lg font-semibold text-sand-950 mb-4 flex items-center gap-2">
               <Bell className="w-5 h-5 text-primary" />
               Notification Preferences
             </h2>
             <div className="space-y-3">
-              <label className="flex items-center justify-between p-3 bg-sand-50 rounded-xl cursor-pointer">
+              <label className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-sand-50 rounded-xl cursor-pointer">
                 <div>
-                  <p className="font-medium text-sand-800">Email notifications for new quotes</p>
+                  <p className="font-medium text-sand-800 text-sm">Email notifications for new quotes</p>
                   <p className="text-xs text-sand-500">Receive an email when a customer submits a quote request</p>
                 </div>
-                <input type="checkbox" defaultChecked className="w-5 h-5 rounded border-sand-300 text-primary focus:ring-primary" />
+                <input type="checkbox" defaultChecked className="w-5 h-5 rounded border-sand-300 text-primary focus:ring-primary shrink-0" />
               </label>
-              <label className="flex items-center justify-between p-3 bg-sand-50 rounded-xl cursor-pointer">
+              <label className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-sand-50 rounded-xl cursor-pointer">
                 <div>
-                  <p className="font-medium text-sand-800">Email notifications for new orders</p>
+                  <p className="font-medium text-sand-800 text-sm">Email notifications for new orders</p>
                   <p className="text-xs text-sand-500">Receive an email when a customer confirms an order</p>
                 </div>
-                <input type="checkbox" defaultChecked className="w-5 h-5 rounded border-sand-300 text-primary focus:ring-primary" />
+                <input type="checkbox" defaultChecked className="w-5 h-5 rounded border-sand-300 text-primary focus:ring-primary shrink-0" />
               </label>
-              <label className="flex items-center justify-between p-3 bg-sand-50 rounded-xl cursor-pointer">
+              <label className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-sand-50 rounded-xl cursor-pointer">
                 <div>
-                  <p className="font-medium text-sand-800">Daily summary report</p>
+                  <p className="font-medium text-sand-800 text-sm">Daily summary report</p>
                   <p className="text-xs text-sand-500">Receive a daily email with key metrics and pending tasks</p>
                 </div>
-                <input type="checkbox" className="w-5 h-5 rounded border-sand-300 text-primary focus:ring-primary" />
+                <input type="checkbox" className="w-5 h-5 rounded border-sand-300 text-primary focus:ring-primary shrink-0" />
               </label>
             </div>
           </div>
 
           {/* Save Button */}
           <div className="flex justify-end">
-            <button className="px-6 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all flex items-center gap-2">
+            <button className="w-full sm:w-auto px-6 py-3 bg-primary hover:bg-primary-dark text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2">
               <Save className="w-4 h-4" /> Save General Settings
             </button>
           </div>

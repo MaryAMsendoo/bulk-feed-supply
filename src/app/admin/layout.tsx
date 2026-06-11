@@ -44,15 +44,6 @@ export default function AdminLayout({
     }
   }, [router, pathname]);
 
-  const getPageTitle = () => {
-    if (pathname === "/admin") return "Overview";
-    if (pathname === "/admin/quotes") return "Quote Requests";
-    if (pathname === "/admin/orders") return "Orders";
-    if (pathname === "/admin/customers") return "Customers";
-    if (pathname === "/admin/products") return "Products";
-    if (pathname === "/admin/profile") return "Profile";
-    return "Admin";
-  };
 
   if (!user) {
     return (
@@ -101,9 +92,6 @@ export default function AdminLayout({
           </div>
         </div>
 
-        <div className="lg:hidden px-4 pb-3">
-          <h1 className="text-xl font-bold text-sand-950">{getPageTitle()}</h1>
-        </div>
       </div>
 
       {/* ===== SIDEBAR ===== */}

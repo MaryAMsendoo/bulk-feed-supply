@@ -162,7 +162,6 @@ export default function Footer() {
       <div className="border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-2 text-xs text-sand-600/50">
           <p className="m-0">© {new Date().getFullYear()} Bulk Feed Supply Company Ltd. All rights reserved.</p>
-          <p className="m-0 italic">Quality Feed. Healthy Stock. Better Returns.</p>
         </div>
       </div>
     </footer>
