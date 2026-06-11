@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Package, Truck, Tag, Users,
-  Factory, ShieldCheck, Clock, ChevronRight, Star,
+  Factory, ShieldCheck, Clock, Star,
   Fish, Bird, Store, Building2, Tractor, HandshakeIcon, Play,
 } from "lucide-react";
 
@@ -338,7 +338,7 @@ export default function HomePage() {
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
             <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">How To Work With Us</p>
             <h2 className="text-4xl font-bold text-sand-950 mb-4">Three Ways To Get Started</h2>
-            <p className="text-sand-600 max-w-xl mx-auto">Whether you're a farmer, entrepreneur or distributor — there's a model that works for you.</p>
+            <p className="text-sand-600 max-w-xl mx-auto">Whether you&apos;re a farmer, entrepreneur or distributor — there&apos;s a model that works for you.</p>
           </motion.div>
 
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-3 gap-8">
@@ -403,7 +403,7 @@ export default function HomePage() {
             <motion.div variants={fadeUp}>
               <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Why Choose Us</p>
               <h2 className="text-4xl font-bold text-sand-950 mb-4">Built for Serious Buyers</h2>
-              <p className="text-sand-600 leading-relaxed mb-8">We don't do one-time transactions. Our model is built around long-term supply relationships that grow your business.</p>
+              <p className="text-sand-600 leading-relaxed mb-8">We don&apos;t do one-time transactions. Our model is built around long-term supply relationships that grow your business.</p>
             </motion.div>
 
             <div className="space-y-4">
@@ -495,7 +495,7 @@ export default function HomePage() {
             Ready to Place Your First Order?
           </h2>
           <p className="text-white/70 max-w-lg mx-auto mb-10 text-lg leading-relaxed">
-            Tell us your feed type, monthly volume and packaging requirement. We'll send you an ex-factory quotation within 24 hours.
+            Tell us your feed type, monthly volume and packaging requirement. We&apos;ll send you an ex-factory quotation within 24 hours.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/quote" className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-dark text-sand-950 font-bold rounded-xl transition-all no-underline">

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
-  Eye, EyeOff, UserPlus, ChevronRight, CheckCircle2,
+  Eye, EyeOff, UserPlus, CheckCircle2,
   AlertCircle, Building2, Phone, Mail, User
 } from "lucide-react";
 
@@ -86,7 +86,7 @@ export default function RegisterPage() {
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     // Mock registration - in real app, this would create a user in database
-    // For demo, we'll just show success and redirect to login
+    // For demo, we&apos;ll just show success and redirect to login
     setSuccess(true);
     
     // Store registration info in localStorage for demo

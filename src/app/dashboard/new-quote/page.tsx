@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft, Send, CheckCircle2, Upload, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -125,7 +126,7 @@ export default function NewQuotePage() {
         </Link>
         <div>
           <h1 className="text-3xl font-bold text-sand-950 mb-2">Request a Quote</h1>
-          <p className="text-sand-600">Fill out the form below and we'll respond within 24 hours.</p>
+          <p className="text-sand-600">Fill out the form below and we&apos;ll respond within 24 hours.</p>
         </div>
       </div>
 
@@ -213,7 +214,7 @@ export default function NewQuotePage() {
                 </label>
               ) : (
                 <div className="flex items-center gap-4 p-4 bg-sand-50 rounded-xl border border-sand-200">
-                  <img src={logoPreview} alt="Logo preview" className="w-16 h-16 object-contain bg-white rounded-lg border border-sand-200" />
+                  <Image src={logoPreview} alt="Logo preview" className="w-16 h-16 object-contain bg-white rounded-lg border border-sand-200" />
                   <div className="flex-1">
                     <p className="text-sm font-medium text-sand-950">{form.logoFile?.name}</p>
                     <p className="text-xs text-sand-500">Logo will be used for your private label packaging</p>

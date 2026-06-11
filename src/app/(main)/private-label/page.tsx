@@ -6,8 +6,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Package, Brush,
-  Palette, Truck, ChevronRight, ShieldCheck,
-  Clock, Users, TrendingUp
+  ChevronRight, ShieldCheck,
+  Clock,
 } from "lucide-react";
 
 const fadeUp = {
@@ -26,7 +26,7 @@ const BENEFITS = [
 ];
 
 const PROCESS = [
-  { step: "01", title: "Initial Consultation", desc: "Tell us about your brand vision and target market. We'll discuss product options and packaging requirements." },
+  { step: "01", title: "Initial Consultation", desc: "Tell us about your brand vision and target market. we&apos;ll discuss product options and packaging requirements." },
   { step: "02", title: "Quote & Agreement", desc: "Receive ex-factory pricing for your private label run. Sign a manufacturing agreement that protects your brand." },
   { step: "03", title: "Brand Design", desc: "Submit your logo, brand name, and bag design. Our team ensures artwork is production-ready." },
   { step: "04", title: "Deposit & Production", desc: "50% deposit secures raw materials and production capacity. Manufacturing begins on your scheduled date." },
@@ -56,7 +56,7 @@ export default function PrivateLabelPage() {
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-accent">Private Label</span>
             </motion.div>
-            
+
             <motion.h1 variants={fadeUp} className="text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
               Launch Your Own<br />
               <span className="text-accent">Feed Brand</span>
@@ -105,10 +105,10 @@ export default function PrivateLabelPage() {
             <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Why Private Label</p>
             <h2 className="text-4xl font-bold text-sand-950 mb-6">You Own the Brand. We Handle Production.</h2>
             <p className="text-sand-600 leading-relaxed mb-4">
-              You don't need to invest hundreds of millions of Naira in a feed mill. We manufacture high-quality poultry and fish feed, then package it under your brand name with your logo and bag design.
+              You dont&apos;t need to invest hundreds of millions of Naira in a feed mill. We manufacture high-quality poultry and fish feed, then package it under your brand name with your logo and bag design.
             </p>
             <p className="text-sand-600 leading-relaxed mb-8">
-              You focus on sales, marketing, and distribution. We focus on manufacturing. It's a partnership that lets you build a valuable feed brand without the massive capital expenditure.
+              You focus on sales, marketing, and distribution. We focus on manufacturing. It&apos;s a partnership that lets you build a valuable feed brand without the massive capital expenditure.
             </p>
             <div className="flex flex-col gap-3 mb-8">
               {[
@@ -235,7 +235,7 @@ export default function PrivateLabelPage() {
           <p className="text-primary-light text-sm font-semibold tracking-widest uppercase mb-4">Ready to Launch?</p>
           <h2 className="text-4xl font-bold text-white mb-6">Start Your Private Label Feed Brand Today</h2>
           <p className="text-white/70 max-w-lg mx-auto mb-10 text-lg">
-            Minimum run: 5 tons. Tell us your requirements and we'll send you a quote within 24 hours.
+            Minimum run: 5 tons. Tell us your requirements and we&apos;ll send you a quote within 24 hours.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/quote" className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-dark text-sand-950 font-bold rounded-xl transition-all no-underline">

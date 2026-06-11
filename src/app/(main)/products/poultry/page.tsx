@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Package, ShieldCheck,
-  Clock, Truck, Bird, ChevronRight,
+  Clock, Truck, ChevronRight,
 } from "lucide-react";
 
 const fadeUp = {
@@ -87,7 +87,7 @@ export default function PoultryPage() {
             <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Product Overview</p>
             <h2 className="text-4xl font-bold text-sand-950 mb-6">What Makes It Different</h2>
             <p className="text-sand-600 leading-relaxed mb-4">
-              Our Poultry Grower Mash is manufactured at our Makurdi facility using carefully selected raw materials and precise formulation processes. It's designed for commercial-scale poultry operations that demand consistency and performance.
+              Our Poultry Grower Mash is manufactured at our Makurdi facility using carefully selected raw materials and precise formulation processes. It&apos;s designed for commercial-scale poultry operations that demand consistency and performance.
             </p>
             <p className="text-sand-600 leading-relaxed mb-8">
               The 2mm pellet size ensures optimal feed intake for broilers, layers and growers at every stage — reducing waste and improving feed conversion ratios across your flock.
@@ -211,7 +211,7 @@ export default function PoultryPage() {
           <p className="text-primary-light text-sm font-semibold tracking-widest uppercase mb-4">Ready to Order?</p>
           <h2 className="text-4xl font-bold text-white mb-6">Get Your Poultry Feed Quote Today</h2>
           <p className="text-white/70 max-w-lg mx-auto mb-10 text-lg">
-            Tell us your monthly volume and packaging preference. We'll respond within 24 hours.
+            Tell us your monthly volume and packaging preference. we&apos;ll respond within 24 hours.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/quote" className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-dark text-sand-950 font-bold rounded-xl transition-all no-underline">

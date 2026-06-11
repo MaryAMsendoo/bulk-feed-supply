@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Users, Mail, Phone, MapPin, Search, Eye, ShoppingBag, FileText } from "lucide-react";
+import { Mail, Phone, MapPin, Search, Eye, ShoppingBag, FileText } from "lucide-react";
 import Link from "next/link";
 
 const fadeUp = {

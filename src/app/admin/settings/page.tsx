@@ -9,11 +9,6 @@ import {
   DollarSign, Package as PackageIcon, AlertCircle
 } from "lucide-react";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
 const stagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.1 } },
@@ -377,7 +372,7 @@ export default function AdminSettingsPage() {
           <div className="p-4 bg-yellow-50 rounded-2xl border border-yellow-100">
             <p className="text-sm text-yellow-700">
               <DollarSign className="w-4 h-4 inline mr-1" />
-              Prices are quoted in Nigerian Naira (₦) and are ex-factory. Volume discounts apply automatically based on customer's monthly volume.
+              Prices are quoted in Nigerian Naira (₦) and are ex-factory. Volume discounts apply automatically based on customer&apos;s monthly volume.
             </p>
           </div>
         </motion.div>
@@ -453,7 +448,7 @@ export default function AdminSettingsPage() {
           <div className="p-4 bg-blue-50 rounded-2xl border border-blue-100">
             <p className="text-sm text-blue-700">
               <Mail className="w-4 h-4 inline mr-1" />
-              Notification emails will be sent to all admin users. To change individual preferences, update each admin's profile.
+              Notification emails will be sent to all admin users. To change individual preferences, update each admin&apos;s profile.
             </p>
           </div>
         </motion.div>

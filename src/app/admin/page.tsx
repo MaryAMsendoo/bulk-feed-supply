@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FileText, ShoppingBag, Users, Package,
-  TrendingUp, Eye, ArrowRight, Clock, CheckCircle, AlertCircle
+  TrendingUp, Eye, ArrowRight, AlertCircle
 } from "lucide-react";
 
 const fadeUp = {
@@ -95,7 +95,7 @@ export default function AdminOverview() {
         <h1 className="text-2xl font-bold text-sand-950 mb-1">
           Welcome back, {user?.name?.split(" ")[0] || "Admin"} 👋
         </h1>
-        <p className="text-sand-600">Here's what's happening with your business today.</p>
+        <p className="text-sand-600">Here&apos;s what&apos;s happening with your business today.</p>
       </div>
 
       {/* Stats Grid */}

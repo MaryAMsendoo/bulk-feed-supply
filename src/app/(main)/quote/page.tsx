@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Clock, ShieldCheck,
   Phone, Mail, MapPin, ChevronRight, Send,
-  Upload, X, FileImage
+  Upload, X
 } from "lucide-react";
 
 const fadeUp = {
@@ -122,7 +122,7 @@ export default function QuotePage() {
     setLoading(true);
     
     // In a real implementation, you would upload the file to a server here
-    // For now, we'll simulate the API call
+    // For now, we&apos;ll simulate the API call
     await new Promise((res) => setTimeout(res, 1500));
     
     // Log the form data including logo file
@@ -159,7 +159,7 @@ export default function QuotePage() {
               <span className="text-accent">Quote</span>
             </motion.h1>
             <motion.p variants={fadeUp} className="text-white/75 text-lg max-w-lg leading-relaxed">
-              Tell us your requirements and we'll send you an ex-factory quotation within 24 hours. No obligation.
+              Tell us your requirements and we&apos;ll send you an ex-factory quotation within 24 hours. No obligation.
             </motion.p>
           </motion.div>
         </div>
@@ -185,7 +185,7 @@ export default function QuotePage() {
                 </div>
                 <h2 className="text-3xl font-bold text-sand-950 mb-3">Quote Request Received!</h2>
                 <p className="text-sand-600 leading-relaxed max-w-md mx-auto mb-8">
-                  Thank you, <span className="font-semibold text-sand-950">{form.name}</span>. We've received your request and will send you an ex-factory quotation within 24 hours.
+                  Thank you, <span className="font-semibold text-sand-950">{form.name}</span>. we&apos;ve received your request and will send you an ex-factory quotation within 24 hours.
                 </p>
                 <div className="bg-sand-50 rounded-2xl p-6 text-left max-w-sm mx-auto mb-8 space-y-3">
                   <div className="flex justify-between text-sm">
@@ -406,7 +406,7 @@ export default function QuotePage() {
                       ) : (
                         <div className="flex items-center gap-4 p-4 bg-sand-50 rounded-xl border border-sand-200">
                           <div className="w-20 h-20 bg-white rounded-lg border border-sand-200 flex items-center justify-center overflow-hidden">
-                            <img src={logoPreview} alt="Logo preview" className="max-w-full max-h-full object-contain" />
+                            <Image src={logoPreview} alt="Logo preview" className="max-w-full max-h-full object-contain" />
                           </div>
                           <div className="flex-1">
                             <p className="text-sm font-medium text-sand-950">{form.logoFile?.name}</p>
@@ -487,9 +487,9 @@ export default function QuotePage() {
             {isPrivateLabel && (
               <div className="bg-accent/10 rounded-2xl p-6 border-l-4 border-accent">
                 <p className="text-accent-dark text-xs font-semibold tracking-widest uppercase mb-2">Private Label</p>
-                <p className="text-sand-800 text-sm font-medium mb-2">You're launching your own brand!</p>
+                <p className="text-sand-800 text-sm font-medium mb-2">You&apos;re launching your own brand!</p>
                 <p className="text-sand-600 text-xs leading-relaxed">
-                  We'll reach out to discuss your brand vision, packaging design, and production timeline. Logo upload helps us prepare your custom quote.
+                  we&apos;ll reach out to discuss your brand vision, packaging design, and production timeline. Logo upload helps us prepare your custom quote.
                 </p>
               </div>
             )}

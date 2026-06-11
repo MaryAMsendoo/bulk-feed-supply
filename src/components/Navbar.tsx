@@ -170,7 +170,7 @@ function DropdownMenu({ label, items, open, onEnter, onLeave }: {
 
       {open && (
         <div className="absolute top-full left-0 w-64 z-50">
-          {/* invisible bridge — fills the gap so mouse doesn't leave the parent */}
+          {/* invisible bridge — fills the gap so mouse doesn&apos;t leave the parent */}
           <div className="h-3" />
           <div className="bg-white border border-sand-100 rounded-2xl shadow-card py-2">
             {items.map((item) => (

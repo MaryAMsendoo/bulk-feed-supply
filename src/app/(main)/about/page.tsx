@@ -113,7 +113,7 @@ export default function AboutPage() {
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={slideLeft}>
             <p className="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Who We Are</p>
             <h2 className="text-4xl font-bold text-sand-950 mb-6">
-              Nigeria's Industrial Feed Manufacturing Partner
+              Nigeria&apos;s Industrial Feed Manufacturing Partner
             </h2>
             <p className="text-sand-600 leading-relaxed mb-4">
               Bulk Feed Supply Company Ltd. is a Nigerian feed manufacturing company located in Makurdi, Benue State. We specialize in producing poultry and fish feed for commercial buyers, distributors and private-label brands.
@@ -184,7 +184,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-2xl font-bold text-sand-950 mb-4">Our Mission</h3>
               <p className="text-sand-600 leading-relaxed text-lg">
-                To become Nigeria's preferred manufacturing partner for feed distributors, farmers and private-label brands — delivering reliable supply, competitive pricing and consistent quality.
+                To become Nigeria&apos;s preferred manufacturing partner for feed distributors, farmers and private-label brands — delivering reliable supply, competitive pricing and consistent quality.
               </p>
             </motion.div>
 

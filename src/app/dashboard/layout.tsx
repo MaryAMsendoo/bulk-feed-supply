@@ -9,7 +9,6 @@ import {
   User, LogOut, ChevronRight, Menu, X, Home,
   ChevronLeft
 } from "lucide-react";
-import Image from "next/image";
 
 const NAV_ITEMS = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -43,15 +42,6 @@ export default function DashboardLayout({
     }
   }, [router, pathname]);
 
-  // Get page title from pathname
-  const getPageTitle = () => {
-    if (pathname === "/dashboard") return "Overview";
-    if (pathname === "/dashboard/quotes") return "My Quotes";
-    if (pathname === "/dashboard/orders") return "My Orders";
-    if (pathname === "/dashboard/new-quote") return "Request a Quote";
-    if (pathname === "/dashboard/profile") return "My Profile";
-    return "Dashboard";
-  };
 
   if (!user) {
     return (

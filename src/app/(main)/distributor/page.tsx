@@ -7,8 +7,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Users, TrendingUp,
-  ShieldCheck, Truck, ChevronRight, MapPin,
-  Phone, Mail, Send
+  ShieldCheck, Truck, ChevronRight, MapPin, Send
 } from "lucide-react";
 
 const fadeUp = {

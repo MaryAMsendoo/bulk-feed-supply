@@ -2,10 +2,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { ArrowRight, Mail, AlertCircle } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -54,7 +53,7 @@ export default function ForgotPasswordPage() {
             </div>
             <h2 className="text-2xl font-bold text-sand-950 mb-3">Check Your Email</h2>
             <p className="text-sand-600 leading-relaxed mb-6">
-              We've sent password reset instructions to <span className="font-semibold text-sand-950">{email}</span>.
+              We have sent password reset instructions to <span className="font-semibold text-sand-950">{email}</span>.
             </p>
             <Link href="/login" className="inline-flex items-center gap-2 text-primary hover:text-primary-dark no-underline">
               Back to Login <ArrowRight className="w-4 h-4" />
@@ -79,7 +78,7 @@ export default function ForgotPasswordPage() {
             <div className="text-center mb-8">
               <h1 className="text-2xl font-bold text-sand-950 mb-2">Reset Password</h1>
               <p className="text-sand-600 text-sm">
-                Enter your email address and we'll send you a link to reset your password.
+                Enter your email address and we&apos;ll send you a link to reset your password.
               </p>
             </div>
 

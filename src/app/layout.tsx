@@ -1,10 +1,18 @@
 // app/layout.tsx
+
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Bulk Feed Supply Company Ltd. | Industrial Feed Manufacturing Nigeria",
-  description: "Poultry and fish feed manufacturing for commercial farms, distributors and private-label brands. MOQ 5 tons. Ex-factory pricing. Makurdi, Benue State.",
+  description:
+    "Poultry and fish feed manufacturing for commercial farms, distributors and private-label brands. MOQ 5 tons. Ex-factory pricing. Makurdi, Benue State.",
 };
 
 export default function RootLayout({
@@ -14,12 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-      </head>
-      <body style={{ fontFamily: "'Inter', sans-serif" }} className="antialiased">
+      <body className={`${inter.className} antialiased`}>
         {children}
       </body>
     </html>

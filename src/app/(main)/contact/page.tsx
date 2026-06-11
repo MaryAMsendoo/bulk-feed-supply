@@ -156,7 +156,7 @@ export default function ContactPage() {
                 </div>
                 <h2 className="text-2xl font-bold text-sand-950 mb-3">Message Sent!</h2>
                 <p className="text-sand-600 leading-relaxed mb-6">
-                  Thank you, <span className="font-semibold">{form.name}</span>. We've received your message and will respond within 24 hours.
+                  Thank you, <span className="font-semibold">{form.name}</span>. We&apos;ve received your message and will respond within 24 hours.
                 </p>
                 <button
                   onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", subject: "", message: "" }); }}
@@ -168,7 +168,7 @@ export default function ContactPage() {
             ) : (
               <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-sand-100 shadow-card p-8 lg:p-10">
                 <h2 className="text-2xl font-bold text-sand-950 mb-2">Send Us a Message</h2>
-                <p className="text-sand-600 text-sm mb-8">Fill out the form below and we'll get back to you within 24 hours.</p>
+                <p className="text-sand-600 text-sm mb-8">Fill out the form below and we&apos;ll get back to you within 24 hours.</p>
 
                 <div className="grid sm:grid-cols-2 gap-5 mb-5">
                   <div>
@@ -241,7 +241,7 @@ export default function ContactPage() {
         <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp} className="max-w-7xl mx-auto px-6 py-16 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to Work With Us?</h2>
           <p className="text-primary-light mb-6 max-w-lg mx-auto">
-            Whether you need a quote, want to distribute our feed, or launch your own brand — we're here to help.
+            Whether you need a quote, want to distribute our feed, or launch your own brand — we&apos;re here to help.
           </p>
           <Link href="/quote" className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-dark text-sand-950 font-bold rounded-xl transition-all no-underline">
             Request a Quote <ArrowRight className="w-4 h-4" />

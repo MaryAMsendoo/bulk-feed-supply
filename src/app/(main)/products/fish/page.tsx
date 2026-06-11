@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, Package, ShieldCheck,
-  Clock, Truck, Fish, ChevronRight,
+  Clock, Truck, ChevronRight,
 } from "lucide-react";
 
 const fadeUp = {
@@ -209,7 +209,7 @@ export default function FishPage() {
           <p className="text-primary-light text-sm font-semibold tracking-widest uppercase mb-4">Ready to Order?</p>
           <h2 className="text-4xl font-bold text-white mb-6">Get Your Fish Feed Quote Today</h2>
           <p className="text-white/70 max-w-lg mx-auto mb-10 text-lg">
-            Tell us your monthly volume and packaging preference. We'll respond within 24 hours.
+            Tell us your monthly volume and packaging preference. we&apos;ll respond within 24 hours.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/quote" className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-dark text-sand-950 font-bold rounded-xl transition-all no-underline">

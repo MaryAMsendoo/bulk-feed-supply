@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Package, Edit, Save, X, TrendingUp, TrendingDown } from "lucide-react";
+import { Edit, Save, X, TrendingUp } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },

@@ -2,12 +2,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
-  Eye, EyeOff, LogIn, ChevronRight, CheckCircle2,
+  Eye, EyeOff, LogIn,
   AlertCircle
 } from "lucide-react";
 
@@ -199,7 +198,7 @@ export default function LoginPage() {
             {/* Register Link */}
             <div className="mt-6 text-center">
               <p className="text-sm text-sand-600">
-                Don't have an account?{" "}
+                Don&apos;t have an account?{" "}
                 <Link href="/register" className="text-primary hover:text-primary-dark font-semibold no-underline">
                   Create an account
                 </Link>

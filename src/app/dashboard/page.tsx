@@ -5,9 +5,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  FileText, ShoppingBag, Clock, CheckCircle2,
-  ArrowRight, TrendingUp, Package
-} from "lucide-react";
+  FileText, ShoppingBag, ArrowRight, TrendingUp, Package} from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -155,7 +153,7 @@ export default function DashboardOverview() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 className="text-white font-bold text-lg mb-1">Need more feed?</h3>
-            <p className="text-primary-light text-sm">Submit a new quote request and we'll respond within 24 hours.</p>
+            <p className="text-primary-light text-sm">Submit a new quote request and we we&apos;ll respond within 24 hours.</p>
           </div>
           <Link
             href="/dashboard/new-quote"

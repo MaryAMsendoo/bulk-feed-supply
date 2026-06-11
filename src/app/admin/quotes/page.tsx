@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FileText, Eye, CheckCircle, XCircle, Clock, Search, Filter } from "lucide-react";
+import { Eye, CheckCircle, XCircle, Clock, Search } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
