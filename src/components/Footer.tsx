@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
-import { FaFacebook, FaLinkedin, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import { FaFacebook, FaLinkedin, FaInstagram, FaXTwitter, FaTiktok } from "react-icons/fa6";
 import Image from "next/image";
 
 const QUICK_LINKS = [
@@ -29,6 +29,9 @@ const SOCIALS = [
   { icon: FaXTwitter, href: "#", label: "X (Twitter)" },
   { icon: FaLinkedin, href: "#", label: "LinkedIn" },
   { icon: FaInstagram, href: "#", label: "Instagram" },
+  { icon: FaTiktok, href: "#", label: "TikTok" },
+  { icon: Mail, href: "mailto:bulkfeeds@manufacturing.com", label: "Email" },
+  { icon: Phone, href: "tel:+2341234567890", label: "Phone" },
 ];
 
 export default function Footer() {
@@ -143,11 +146,11 @@ export default function Footer() {
               </li>
               <li className="flex gap-2.5 items-center">
                 <Phone className="w-4 h-4 text-primary-light shrink-0" />
-                <span className="text-sm text-sand-600">+234 (0) 123 456 7890</span>
+                <a href="tel:+2341234567890" className="text-sm text-sand-600 no-underline">+234 (0) 123 456 7890</a>
               </li>
               <li className="flex gap-2.5 items-center">
                 <Mail className="w-4 h-4 text-primary-light shrink-0" />
-                <span className="text-sm text-primary-light">sales@bulkfeedsupply.com</span>
+                 <a href="mailto:bulkfeeds@manufacturing.com" className="text-sm text-primary-light no-underline">bulkfeeds@manufacturing.com</a>
               </li>
               <li className="flex gap-2.5 items-center">
                 <Clock className="w-4 h-4 text-primary-light shrink-0" />
