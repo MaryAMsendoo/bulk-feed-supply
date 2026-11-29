@@ -46,3 +46,6 @@ debug-output.css
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+# Environment files (never commit secrets)
+.env*
+!.env.example
