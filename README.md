@@ -4,6 +4,8 @@ The website and ordering portal for a livestock feed manufacturer in Makurdi, Ni
 
 **Live demo:** https://bulk-feed-supply.vercel.app
 
+![Bulk Feed Supply home page](docs/screenshots/bulk.png)
+
 ## Features
 
 - **Public site.** Home, product pages (poultry and fish), about, FAQ, contact, and dedicated pages for distributors and private-label partners.
